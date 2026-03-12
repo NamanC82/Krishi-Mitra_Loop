@@ -1,7 +1,7 @@
 // src/utils/api.ts
 // Centralised API helper — every authenticated request goes through here.
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 /** Read the JWT from localStorage (set during login / signup). */
 function getToken(): string | null {
