@@ -31,6 +31,7 @@ const translations = {
   'Phone Number': { en: 'Phone Number', hi: 'फ़ोन नंबर', mr: 'फोन नंबर' },
   'Or continue with': { en: 'Or continue with', hi: 'या इसके साथ जारी रखें', mr: 'किंवा यासह सुरू ठेवा' },
   'Creating account...': { en: 'Creating account...', hi: 'खाता बनाया जा रहा है...', mr: 'खाते तयार होत आहे...' },
+  'Incorrect email': { en: 'Incorrect email', hi: 'गलत ईमेल', mr: 'चुकीचा ईमेल' },
 };
 
 const languageNames: Record<string, string> = {
@@ -79,6 +80,13 @@ export function SignUp() {
   const handleSignUp = async () => {
     if (!canSubmit) return;
     setError('');
+
+    if (!email.trim().toLowerCase().endsWith('.com')) {
+      setError(t('Incorrect email'));
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
 
     try {

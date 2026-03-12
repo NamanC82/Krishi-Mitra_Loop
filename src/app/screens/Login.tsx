@@ -249,6 +249,15 @@ export function Login() {
   const handleLogin = async () => {
     if (!canSubmit) return;
     setError('');
+    
+    if (!email.trim().toLowerCase().endsWith('.com')) {
+      setError(t('Incorrect email'));
+      setShaking(true);
+      setTimeout(() => setShaking(false), 350);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
 
     try {
