@@ -656,8 +656,12 @@ Issues
 
 <br/>
 <sub>🌾 Krishi Mitra — Because every farmer deserves a fair chance. 🌾</sub>
-![Project Screenshot](Architecture.png)
+
 </div>
+<div align="center">
+  <img src="Architecture.png" width="800" alt="Architecture Diagram"/>
+</div>
+
 
 
 
